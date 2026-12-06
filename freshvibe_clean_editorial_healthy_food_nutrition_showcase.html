@@ -1,0 +1,2160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FRESHVIBE — Eat Clean. Feel Amazing.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#0F2A1E',
+            forestDeep: '#091B13',
+            forestSoft: '#193D2D',
+            limeVibe: '#7ED957',
+            limeSoft: '#DDF5D0',
+            cream: '#FBF9F4',
+            creamCard: '#FFFFFF',
+            creamBorder: '#E5E0D5',
+            orangeSoft: '#FF8A3D',
+            orangeTint: '#FFF1E6',
+            ink: '#17261F',
+            inkMuted: '#586960'
+          },
+          fontFamily: {
+            editorial: ['"Cormorant Garamond"', '"Fraunces"', 'Georgia', 'serif'],
+            display: ['"Fraunces"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --forest: #0F2A1E;
+      --forest-deep: #091B13;
+      --lime: #7ED957;
+      --cream: #FBF9F4;
+      --orange: #FF8A3D;
+      --ink: #17261F;
+      --muted: #586960;
+      --border: #E5E0D5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--cream);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    /* Splash & Cursor Particle Overlay */
+    #splash-fx-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .splash-droplet {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 55% 45% 60% 40% / 60% 45% 55% 40%;
+      will-change: transform, opacity;
+    }
+
+    .splash-leaf-chip {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 2px 10px 2px 10px;
+      will-change: transform, opacity;
+    }
+
+    .splash-ripple {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(126, 217, 87, 0.8);
+      transform: translate(-50%, -50%) scale(0.2);
+      animation: splashRippleAnim 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes splashRippleAnim {
+      0% {
+        opacity: 0.85;
+        transform: translate(-50%, -50%) scale(0.2);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2.2);
+      }
+    }
+
+    .trail-particle {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 9999px;
+      will-change: transform, opacity;
+    }
+
+    /* Food Hover Zoom & Clean Elevation */
+    .food-hover-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease;
+    }
+
+    .food-hover-card.is-hovered {
+      border-color: rgba(126, 217, 87, 0.75);
+      box-shadow: 0 14px 30px rgba(15, 42, 30, 0.1);
+    }
+
+    .food-photo-zoom {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .food-hover-card.is-hovered .food-photo-zoom {
+      transform: scale(1.045) rotate(1deg);
+    }
+
+    /* CTA Liquid Splash */
+    .splash-btn {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s ease,
+                  background-color 0.25s ease;
+    }
+
+    .splash-btn:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 8px 20px rgba(15, 42, 30, 0.12);
+    }
+
+    .btn-liquid-wave {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(
+        circle,
+        rgba(221, 245, 208, 0.75) 0%,
+        rgba(126, 217, 87, 0.38) 50%,
+        rgba(255, 138, 61, 0.18) 78%,
+        transparent 100%
+      );
+      transform: translate(-50%, -50%) scale(0.1);
+      animation: btnWaveOut 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes btnWaveOut {
+      0% {
+        opacity: 0.9;
+        transform: translate(-50%, -50%) scale(0.1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2.5);
+      }
+    }
+
+    /* Gentle Hero Motion */
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .hero-gentle-float {
+      animation: gentleFloat 5.5s ease-in-out infinite;
+    }
+
+    /* Carousel Slide Transition */
+    .carousel-slide {
+      display: none;
+      animation: fadeSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .carousel-slide.is-active {
+      display: grid;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Subtle Section Reveal */
+    .section-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .section-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .hero-gentle-float,
+      .carousel-slide,
+      .splash-ripple,
+      .btn-liquid-wave {
+        animation: none !important;
+        transition: none !important;
+      }
+      .section-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      #splash-fx-layer,
+      .trail-particle,
+      .splash-ripple {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased selection:bg-limeSoft selection:text-forest">
+  <!-- Splash & Cursor Trail Layer -->
+  <div id="splash-fx-layer" aria-hidden="true"></div>
+
+  <!-- Editorial Header -->
+  <header class="sticky top-0 z-40 border-b border-creamBorder bg-cream/95 backdrop-blur-sm">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <a href="#hero" class="food-hover-card flex items-baseline gap-2.5 rounded-lg px-1.5 py-1" data-splash="green">
+        <span class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight text-forest">FRESHVIBE</span>
+        <span class="hidden sm:inline-block text-[11px] font-semibold tracking-[0.2em] text-inkMuted uppercase">Kitchen &amp; Juice</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-7 text-xs font-semibold tracking-[0.14em] text-inkMuted uppercase md:flex">
+        <a href="#carousel" class="hover:text-forest transition-colors">Categories</a>
+        <a href="#menu" class="hover:text-forest transition-colors">Menu</a>
+        <a href="#nutrition" class="hover:text-forest transition-colors">Nutrition</a>
+        <a href="#bowl-builder" class="hover:text-forest transition-colors">Bowl Builder</a>
+        <a href="#gallery" class="hover:text-forest transition-colors">Gallery</a>
+        <a href="#reviews" class="hover:text-forest transition-colors">Reviews</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          id="favorites-filter-btn"
+          class="splash-btn inline-flex items-center gap-1.5 rounded-full border border-creamBorder bg-white px-3.5 py-2 text-xs font-semibold text-forest"
+          data-splash="strawberry"
+          aria-label="Filter menu by saved favorites"
+        >
+          <span class="relative z-10 text-orangeSoft" aria-hidden="true">&#9829;</span>
+          <span class="relative z-10" id="favorites-count">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="open-cart-btn"
+          class="splash-btn inline-flex items-center gap-2 rounded-full bg-forest px-4 py-2 text-xs font-semibold tracking-wider text-cream uppercase"
+          data-splash="smoothie"
+        >
+          <span class="relative z-10">Cart</span>
+          <span id="cart-count" class="relative z-10 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-limeVibe px-1.5 text-[11px] font-bold text-forest">
+            0
+          </span>
+        </button>
+
+        <button
+          type="button"
+          id="mobile-nav-open"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-creamBorder bg-white text-forest md:hidden"
+          aria-label="Open menu"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7H20M4 12H20M4 17H20" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-nav-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Mobile menu">
+    <div id="mobile-nav-backdrop" class="fixed inset-0 bg-forestDeep/50"></div>
+    <aside class="relative ml-auto flex h-full w-72 max-w-[82vw] flex-col justify-between bg-cream p-6 text-ink shadow-xl border-l border-creamBorder">
+      <div>
+        <div class="flex items-center justify-between border-b border-creamBorder pb-4">
+          <span class="font-editorial text-2xl font-bold text-forest">FRESHVIBE</span>
+          <button
+            type="button"
+            id="mobile-nav-close"
+            class="rounded-full border border-creamBorder bg-white px-3 py-1 text-xs font-semibold text-forest"
+          >
+            Close
+          </button>
+        </div>
+        <ul class="mt-6 space-y-4 text-sm font-semibold tracking-wider uppercase text-ink">
+          <li><a href="#hero" class="mobile-link block py-1 hover:text-forest">Home</a></li>
+          <li><a href="#carousel" class="mobile-link block py-1 hover:text-forest">Categories</a></li>
+          <li><a href="#menu" class="mobile-link block py-1 hover:text-forest">Menu</a></li>
+          <li><a href="#nutrition" class="mobile-link block py-1 hover:text-forest">Nutrition Facts</a></li>
+          <li><a href="#bowl-builder" class="mobile-link block py-1 hover:text-forest">Build Your Bowl</a></li>
+          <li><a href="#gallery" class="mobile-link block py-1 hover:text-forest">Video &amp; Gallery</a></li>
+          <li><a href="#why-choose-us" class="mobile-link block py-1 hover:text-forest">Why Choose Us</a></li>
+          <li><a href="#reviews" class="mobile-link block py-1 hover:text-forest">Reviews</a></li>
+        </ul>
+      </div>
+      <p class="border-t border-creamBorder pt-4 text-xs text-inkMuted">
+        Prepared fresh daily with whole ingredients.
+      </p>
+    </aside>
+  </div>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+    <div id="cart-backdrop" class="fixed inset-0 bg-forestDeep/50"></div>
+    <aside class="relative ml-auto flex h-full w-full max-w-md flex-col justify-between bg-cream p-6 text-ink shadow-2xl border-l border-creamBorder">
+      <div class="flex items-center justify-between border-b border-creamBorder pb-4">
+        <div>
+          <h2 class="font-editorial text-3xl font-bold text-forest">Your Order Bag</h2>
+          <p class="text-xs text-inkMuted">Freshly blended &amp; assembled to order</p>
+        </div>
+        <button
+          type="button"
+          id="close-cart-btn"
+          class="rounded-full border border-creamBorder bg-white px-3 py-1.5 text-xs font-semibold text-forest hover:bg-limeSoft/40"
+        >
+          Close
+        </button>
+      </div>
+
+      <div id="cart-items" class="my-4 flex-1 space-y-3 overflow-y-auto pr-1"></div>
+
+      <div id="cart-order-confirmation" class="mb-3 hidden rounded-xl border border-limeVibe bg-limeSoft/60 px-4 py-3 text-xs font-semibold text-forest">
+        Order confirmed. Your fresh items are now being prepared.
+      </div>
+
+      <div class="border-t border-creamBorder pt-4 space-y-4">
+        <div class="flex items-baseline justify-between">
+          <span class="text-xs font-semibold tracking-wider uppercase text-inkMuted">Total</span>
+          <span id="cart-subtotal" class="font-editorial text-3xl font-bold text-forest">$0.00</span>
+        </div>
+        <button
+          type="button"
+          id="place-order-btn"
+          class="splash-btn w-full rounded-full bg-forest px-6 py-3.5 text-xs font-bold tracking-[0.16em] text-cream uppercase"
+          data-splash="green"
+        >
+          <span class="relative z-10">Place Order</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <main>
+    <!-- 1. EDITORIAL HERO SECTION WITH SUBTLE PROCEDURAL MOTION CANVAS -->
+    <section id="hero" class="relative overflow-hidden border-b border-creamBorder bg-cream py-14 sm:py-20 lg:py-24">
+      <!-- Subtle Procedural Ambient Motion Canvas -->
+      <canvas
+        id="hero-ambient-canvas"
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 h-full w-full opacity-55"
+      ></canvas>
+
+      <div class="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+        <!-- Editorial Copy Column -->
+        <div class="space-y-6 lg:col-span-6">
+          <p class="text-xs font-bold tracking-[0.22em] text-forest uppercase">
+            Seasonal Whole-Food Kitchen
+          </p>
+
+          <h1 class="font-editorial text-5xl sm:text-6xl lg:text-7xl font-bold leading-[0.98] tracking-tight text-forest">
+            EAT CLEAN.
+            <span class="block text-ink">FEEL AMAZING.</span>
+          </h1>
+
+          <p class="max-w-lg text-base sm:text-lg leading-relaxed text-inkMuted">
+            Fuel your body with fresh ingredients, delicious meals, and better choices.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a
+              href="#menu"
+              class="splash-btn inline-flex items-center justify-center rounded-full bg-forest px-7 py-3.5 text-xs font-bold tracking-[0.16em] text-cream uppercase"
+              data-splash="smoothie"
+            >
+              <span class="relative z-10">EXPLORE MENU</span>
+            </a>
+            <a
+              href="#why-choose-us"
+              class="splash-btn inline-flex items-center justify-center rounded-full border border-creamBorder bg-white px-7 py-3.5 text-xs font-bold tracking-[0.16em] text-forest uppercase"
+              data-splash="orange"
+            >
+              <span class="relative z-10">OUR STORY</span>
+            </a>
+          </div>
+
+          <!-- Clean Interactive Flavor Selector -->
+          <div class="pt-3">
+            <span class="block text-[11px] font-semibold tracking-[0.18em] text-inkMuted uppercase mb-2">
+              Feature Blend (Hover or Click for Splash)
+            </span>
+            <div id="hero-blend-pills" class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                data-blend="berry"
+                class="hero-blend-btn rounded-full bg-forest px-3.5 py-1.5 text-xs font-semibold text-cream transition"
+              >
+                Berry Smoothie
+              </button>
+              <button
+                type="button"
+                data-blend="citrus"
+                class="hero-blend-btn rounded-full border border-creamBorder bg-white px-3.5 py-1.5 text-xs font-semibold text-ink hover:border-forest transition"
+              >
+                Citrus Press
+              </button>
+              <button
+                type="button"
+                data-blend="greens"
+                class="hero-blend-btn rounded-full border border-creamBorder bg-white px-3.5 py-1.5 text-xs font-semibold text-ink hover:border-forest transition"
+              >
+                Green Avocado
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Editorial Smoothie & Fresh Ingredients Showcase -->
+        <div class="lg:col-span-6">
+          <div class="hero-gentle-float food-hover-card overflow-hidden rounded-3xl border border-creamBorder bg-white p-3 sm:p-4 shadow-sm" data-splash="smoothie" id="hero-showcase-card">
+            <div class="relative overflow-hidden rounded-2xl">
+              <img
+                id="hero-showcase-img"
+                src="https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=1100&q=80"
+                alt="Fresh berry smoothie with whole fruit ingredients"
+                class="food-photo-zoom h-80 sm:h-96 w-full object-cover"
+                onerror="this.src='https://placehold.co/900x700/FBF9F4/0F2A1E?text=FRESHVIBE+Smoothie'"
+              />
+              <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-creamBorder/90 bg-cream/95 px-4 py-2.5 backdrop-blur-xs">
+                <div>
+                  <p id="hero-blend-title" class="font-editorial text-lg font-bold text-forest leading-tight">Wild Berry &amp; Chia Smoothie</p>
+                  <p id="hero-blend-sub" class="text-[11px] text-inkMuted">Strawberries, blueberries, banana &amp; almond milk</p>
+                </div>
+                <span id="hero-blend-cal" class="rounded-full bg-limeSoft px-3 py-1 text-[11px] font-bold text-forest">
+                  275 kcal &bull; 15g Protein
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE FOOD SLIDES (5 CATEGORIES) -->
+    <section id="carousel" class="section-reveal border-b border-creamBorder bg-white py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold tracking-[0.2em] text-inkMuted uppercase">Five Signature Lines</p>
+            <h2 class="mt-1 font-editorial text-4xl sm:text-5xl font-bold text-forest">Seasonal Food Slides</h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="prev-slide-btn"
+              class="splash-btn flex h-10 w-10 items-center justify-center rounded-full border border-creamBorder bg-cream text-forest font-semibold"
+              data-splash="green"
+              aria-label="Previous food slide"
+            >
+              <span class="relative z-10">&larr;</span>
+            </button>
+            <button
+              type="button"
+              id="next-slide-btn"
+              class="splash-btn flex h-10 w-10 items-center justify-center rounded-full bg-forest text-cream font-semibold"
+              data-splash="orange"
+              aria-label="Next food slide"
+            >
+              <span class="relative z-10">&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="carousel-slides-wrapper">
+          <!-- Slide 1: Fresh Smoothies -->
+          <article class="carousel-slide is-active grid-cols-1 items-center gap-8 rounded-3xl border border-creamBorder bg-cream p-5 sm:p-8 lg:grid-cols-12" data-slide-index="0">
+            <div class="food-hover-card overflow-hidden rounded-2xl border border-creamBorder bg-white lg:col-span-6" data-splash="smoothie">
+              <img
+                src="https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=1000&q=80"
+                alt="Fresh Smoothies"
+                class="food-photo-zoom h-72 sm:h-80 w-full object-cover"
+                onerror="this.src='https://placehold.co/800x600/FBF9F4/0F2A1E?text=Fresh+Smoothies'"
+              />
+            </div>
+            <div class="space-y-4 lg:col-span-6">
+              <span class="inline-block rounded-full bg-limeSoft px-3 py-1 text-[11px] font-bold tracking-wider text-forest uppercase">
+                01 / Fresh Smoothies
+              </span>
+              <h3 class="font-editorial text-3xl sm:text-4xl font-bold text-forest">Fresh Smoothies</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-inkMuted">
+                Creamy blends made with ripe berries, tropical fruit, leafy greens, and plant milks with zero added refined sugar.
+              </p>
+              <div class="grid grid-cols-3 gap-3 border-t border-creamBorder pt-4 text-center">
+                <div class="rounded-xl bg-white p-3 border border-creamBorder">
+                  <p class="font-editorial text-2xl font-bold text-forest">280</p>
+                  <p class="text-[11px] text-inkMuted uppercase">Calories</p>
+                </div>
+                <div class="rounded-xl bg-white p-3 border border-creamBorder">
+                  <p class="font-editorial text-2xl font-bold text-forest">16g</p>
+                  <p class="text-[11px] text-inkMuted uppercase">Protein</p>
+                </div>
+                <div class="rounded-xl bg-white p-3 border border-creamBorder">
+                  <p class="font-editorial text-2xl font-bold text-forest">8g</p>
+                  <p class="text-[11px] text-inkMuted uppercase">Fiber</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 2: Healthy Bowls -->
+          <article class="carousel-slide grid-cols-1 items-center gap-8 rounded-3xl border border-creamBorder bg-cream p-5 sm:p-8 lg:grid-cols-12" data-slide-index="1">
+            <div class="food-hover-card overflow-hidden rounded-2xl border border-creamBorder bg-white lg:col-span-6" data-splash="green">
+              <img
+                src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=80"
+                alt="Healthy Bowls"
+                class="food-photo-zoom h-72 sm:h-80 w-full object-cover"
+                onerror="this.src='https://placehold.co/800x600/FBF9F4/0F2A1E?text=Healthy+Bowls'"
+              />
+            </div>
+            <div class="space-y-4 lg:col-span-6">
+              <span class="inline-block rounded-full bg-limeSoft px-3 py-1 text-[11px] font-bold tracking-wider text-forest uppercase">
+                02 / Healthy Bowls
+              </span>
+              <h3 class="font-editorial text-3xl sm:text-4xl font-bold text-forest">Healthy Bowls</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-inkMuted">
+                Wholesome grain and greens bowls layered with sliced avocado, crisp vegetables, toasted seeds, and bright dressings.
+              </p>
+              <div class="grid grid-cols-3 gap-3 border-t border-creamBorder pt-4 text-center">
+                <div class="rounded-xl bg-white p-3 border border-creamBorder">
+                  <p class="font-editorial text-2xl font-bold text-forest">430</p>
+                  <p class="text-[11px] text-inkMuted uppercase">Calories</p>
+                </div>
+                <div class="rounded-xl bg-white p-3 border border-creamBorder">
+                  <p class="font-editorial text-2xl font-bold text-forest">22g</p>
+                  <p class="text-[11px] text-inkMuted uppercase">Protein</p>
+                </div>
+                <div class="rounded-xl bg-white p-3 border border-creamBorder">
+                  <p class="font-editorial text-2xl font-bold text-forest">11g</p>
+                  <p class="text-[11px] text-inkMuted uppercase">Fiber</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 3: Protein Meals -->
+          <article class="carousel-slide grid-cols-1 items-center gap-8 rounded-3xl border border-creamBorder bg-cream p-5 sm:p-8 lg:grid-cols-12" data-slide-index="2">
+            <div class="food-hover-card overflow-hidden rounded-2xl border border-creamBorder bg-white lg:col-span-6" data-splash="orange">
+              <img
+                src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=1000&q=80"
+                alt="Protein Meals"
+                class="food-photo-zoom h-72 sm:h-80 w-full object-cover"
+                onerror="this.src='https://placehold.co/800x600/FBF9F4/0F2A1E?text=Protein+Meals'"
+              />
+            </div>
+            <div class="space-y-4 lg:col-span-6">
+              <span class="inline-block rounded-full bg-orangeTint px-3 py-1 text-[11px] font-bold tracking-wider text-forest uppercase">
+                03 / Protein Meals
+              </span>
+              <h3 class="font-editorial text-3xl sm:text-4xl font-bold text-forest">Protein Meals</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-inkMuted">
+                Satisfying plates featuring wild salmon, herb chicken, and plant proteins paired with roasted vegetables and slow carbs.
+              </p>
+              <div class="grid grid-cols-3 gap-3 border-t border-creamBorder pt-4 text-center">
+                <div class="rounded-xl bg-white p-3 border border-creamBorder">
+                  <p class="font-editorial text-2xl font-bold text-forest">510</p>
+                  <p class="text-[11px] text-inkMuted uppercase">Calories</p>
+                </div>
+                <div class="rounded-xl bg-white p-3 border border-creamBorder">
+                  <p class="font-editorial text-2xl font-bold text-forest">41g</p>
+                  <p class="text-[11px] text-inkMuted uppercase">Protein</p>
+                </div>
+                <div class="rounded-xl bg-white p-3 border border-creamBorder">
+                  <p class="font-editorial text-2xl font-bold text-forest">8g</p>
+                  <p class="text-[11px] text-inkMuted uppercase">Fiber</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 4: Fresh Juices -->
+          <article class="carousel-slide grid-cols-1 items-center gap-8 rounded-3xl border border-creamBorder bg-cream p-5 sm:p-8 lg:grid-cols-12" data-slide-index="3">
+            <div class="food-hover-card overflow-hidden rounded-2xl border border-creamBorder bg-white lg:col-span-6" data-splash="orange">
+              <img
+                src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=1000&q=80"
+                alt="Fresh Juices"
+                class="food-photo-zoom h-72 sm:h-80 w-full object-cover"
+                onerror="this.src='https://placehold.co/800x600/FBF9F4/0F2A1E?text=Fresh+Juices'"
+              />
+            </div>
+            <div class="space-y-4 lg:col-span-6">
+              <span class="inline-block rounded-full bg-orangeTint px-3 py-1 text-[11px] font-bold tracking-wider text-forest uppercase">
+                04 / Fresh Juices
+              </span>
+              <h3 class="font-editorial text-3xl sm:text-4xl font-bold text-forest">Fresh Juices</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-inkMuted">
+                Crisp cold-pressed citrus, ginger, and orchard blends crafted for bright refreshment and natural vitamin support.
+              </p>
+              <div class="grid grid-cols-3 gap-3 border-t border-creamBorder pt-4 text-center">
+                <div class="rounded-xl bg-white p-3 border border-creamBorder">
+                  <p class="font-editorial text-2xl font-bold text-forest">140</p>
+                  <p class="text-[11px] text-inkMuted uppercase">Calories</p>
+                </div>
+                <div class="rounded-xl bg-white p-3 border border-creamBorder">
+                  <p class="font-editorial text-2xl font-bold text-forest">3g</p>
+                  <p class="text-[11px] text-inkMuted uppercase">Protein</p>
+                </div>
+                <div class="rounded-xl bg-white p-3 border border-creamBorder">
+                  <p class="font-editorial text-2xl font-bold text-forest">2g</p>
+                  <p class="text-[11px] text-inkMuted uppercase">Fiber</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 5: Healthy Snacks -->
+          <article class="carousel-slide grid-cols-1 items-center gap-8 rounded-3xl border border-creamBorder bg-cream p-5 sm:p-8 lg:grid-cols-12" data-slide-index="4">
+            <div class="food-hover-card overflow-hidden rounded-2xl border border-creamBorder bg-white lg:col-span-6" data-splash="strawberry">
+              <img
+                src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&w=1000&q=80"
+                alt="Healthy Snacks"
+                class="food-photo-zoom h-72 sm:h-80 w-full object-cover"
+                onerror="this.src='https://placehold.co/800x600/FBF9F4/0F2A1E?text=Healthy+Snacks'"
+              />
+            </div>
+            <div class="space-y-4 lg:col-span-6">
+              <span class="inline-block rounded-full bg-limeSoft px-3 py-1 text-[11px] font-bold tracking-wider text-forest uppercase">
+                05 / Healthy Snacks
+              </span>
+              <h3 class="font-editorial text-3xl sm:text-4xl font-bold text-forest">Healthy Snacks</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-inkMuted">
+                Nut-and-seed energy bites, chia parfaits, and wholesome snacks designed to bridge busy afternoons cleanly.
+              </p>
+              <div class="grid grid-cols-3 gap-3 border-t border-creamBorder pt-4 text-center">
+                <div class="rounded-xl bg-white p-3 border border-creamBorder">
+                  <p class="font-editorial text-2xl font-bold text-forest">215</p>
+                  <p class="text-[11px] text-inkMuted uppercase">Calories</p>
+                </div>
+                <div class="rounded-xl bg-white p-3 border border-creamBorder">
+                  <p class="font-editorial text-2xl font-bold text-forest">10g</p>
+                  <p class="text-[11px] text-inkMuted uppercase">Protein</p>
+                </div>
+                <div class="rounded-xl bg-white p-3 border border-creamBorder">
+                  <p class="font-editorial text-2xl font-bold text-forest">6g</p>
+                  <p class="text-[11px] text-inkMuted uppercase">Fiber</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Navigation Dots -->
+        <div id="carousel-dots" class="mt-6 flex items-center justify-center gap-2.5">
+          <button type="button" data-dot="0" class="carousel-dot h-2.5 w-7 rounded-full bg-forest transition-all" aria-label="Slide 1: Fresh Smoothies"></button>
+          <button type="button" data-dot="1" class="carousel-dot h-2.5 w-2.5 rounded-full bg-creamBorder transition-all" aria-label="Slide 2: Healthy Bowls"></button>
+          <button type="button" data-dot="2" class="carousel-dot h-2.5 w-2.5 rounded-full bg-creamBorder transition-all" aria-label="Slide 3: Protein Meals"></button>
+          <button type="button" data-dot="3" class="carousel-dot h-2.5 w-2.5 rounded-full bg-creamBorder transition-all" aria-label="Slide 4: Fresh Juices"></button>
+          <button type="button" data-dot="4" class="carousel-dot h-2.5 w-2.5 rounded-full bg-creamBorder transition-all" aria-label="Slide 5: Healthy Snacks"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HEALTHY FOOD MENU -->
+    <section id="menu" class="section-reveal border-b border-creamBorder bg-cream py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div>
+            <p class="text-xs font-bold tracking-[0.2em] text-inkMuted uppercase">Daily Selection</p>
+            <h2 class="mt-1 font-editorial text-4xl sm:text-5xl font-bold text-forest">Healthy Food Menu</h2>
+          </div>
+
+          <div id="menu-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter menu by category">
+            <button type="button" data-cat="All" class="menu-filter-btn rounded-full bg-forest px-4 py-2 text-xs font-semibold tracking-wider text-cream uppercase">All</button>
+            <button type="button" data-cat="Smoothies" class="menu-filter-btn rounded-full border border-creamBorder bg-white px-4 py-2 text-xs font-semibold tracking-wider text-ink hover:border-forest uppercase">Smoothies</button>
+            <button type="button" data-cat="Bowls" class="menu-filter-btn rounded-full border border-creamBorder bg-white px-4 py-2 text-xs font-semibold tracking-wider text-ink hover:border-forest uppercase">Bowls</button>
+            <button type="button" data-cat="Protein Meals" class="menu-filter-btn rounded-full border border-creamBorder bg-white px-4 py-2 text-xs font-semibold tracking-wider text-ink hover:border-forest uppercase">Protein Meals</button>
+            <button type="button" data-cat="Juices" class="menu-filter-btn rounded-full border border-creamBorder bg-white px-4 py-2 text-xs font-semibold tracking-wider text-ink hover:border-forest uppercase">Juices</button>
+            <button type="button" data-cat="Snacks" class="menu-filter-btn rounded-full border border-creamBorder bg-white px-4 py-2 text-xs font-semibold tracking-wider text-ink hover:border-forest uppercase">Snacks</button>
+          </div>
+        </div>
+
+        <div id="menu-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- 4. NUTRITION FACTS -->
+    <section id="nutrition" class="section-reveal border-b border-creamBorder bg-white py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-bold tracking-[0.2em] text-inkMuted uppercase">Transparent Macros</p>
+            <h2 class="mt-1 font-editorial text-4xl sm:text-5xl font-bold text-forest">Nutrition Facts</h2>
+          </div>
+
+          <div id="nutrition-tabs" class="flex flex-wrap gap-2">
+            <button type="button" data-nutrition="green-glow" class="nutrition-tab-btn rounded-full bg-forest px-4 py-2 text-xs font-semibold text-cream uppercase">Green Bowl</button>
+            <button type="button" data-nutrition="berry-blend" class="nutrition-tab-btn rounded-full border border-creamBorder bg-cream px-4 py-2 text-xs font-semibold text-ink hover:border-forest uppercase">Berry Smoothie</button>
+            <button type="button" data-nutrition="salmon-meal" class="nutrition-tab-btn rounded-full border border-creamBorder bg-cream px-4 py-2 text-xs font-semibold text-ink hover:border-forest uppercase">Salmon Meal</button>
+            <button type="button" data-nutrition="citrus-juice" class="nutrition-tab-btn rounded-full border border-creamBorder bg-cream px-4 py-2 text-xs font-semibold text-ink hover:border-forest uppercase">Citrus Juice</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-8 rounded-3xl border border-creamBorder bg-cream p-6 sm:p-8 lg:grid-cols-12">
+          <!-- Stat Counters -->
+          <div class="space-y-5 lg:col-span-6">
+            <div class="flex items-baseline justify-between border-b border-creamBorder pb-3">
+              <h3 id="nutrition-item-name" class="font-editorial text-2xl sm:text-3xl font-bold text-forest">Emerald Greens Bowl</h3>
+              <span id="nutrition-serving" class="text-xs font-semibold text-inkMuted">440 g serving</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-5">
+              <div class="rounded-2xl border border-creamBorder bg-white p-3.5 text-center">
+                <p id="macro-calories" class="font-editorial text-2xl font-bold text-forest">430</p>
+                <p class="text-[11px] text-inkMuted">Calories</p>
+              </div>
+              <div class="rounded-2xl border border-creamBorder bg-white p-3.5 text-center">
+                <p id="macro-protein" class="font-editorial text-2xl font-bold text-forest">22g</p>
+                <p class="text-[11px] text-inkMuted">Protein</p>
+              </div>
+              <div class="rounded-2xl border border-creamBorder bg-white p-3.5 text-center">
+                <p id="macro-carbs" class="font-editorial text-2xl font-bold text-forest">44g</p>
+                <p class="text-[11px] text-inkMuted">Carbs</p>
+              </div>
+              <div class="rounded-2xl border border-creamBorder bg-white p-3.5 text-center">
+                <p id="macro-fats" class="font-editorial text-2xl font-bold text-forest">18g</p>
+                <p class="text-[11px] text-inkMuted">Healthy Fats</p>
+              </div>
+              <div class="rounded-2xl border border-creamBorder bg-white p-3.5 text-center col-span-2 sm:col-span-1">
+                <p id="macro-fiber" class="font-editorial text-2xl font-bold text-forest">11g</p>
+                <p class="text-[11px] text-inkMuted">Fiber</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean Macro Breakdown Bars -->
+          <div id="nutrition-chart-bars" class="flex flex-col justify-center space-y-4 rounded-2xl border border-creamBorder bg-white p-5 sm:p-6 lg:col-span-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BUILD YOUR OWN HEALTHY BOWL -->
+    <section id="bowl-builder" class="section-reveal border-b border-creamBorder bg-cream py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <p class="text-xs font-bold tracking-[0.2em] text-inkMuted uppercase">Tailored to Your Plate</p>
+          <h2 class="mt-1 font-editorial text-4xl sm:text-5xl font-bold text-forest">Build Your Own Healthy Bowl</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div class="space-y-6 rounded-3xl border border-creamBorder bg-white p-6 sm:p-8 lg:col-span-7">
+            <div>
+              <h3 class="text-xs font-bold tracking-[0.16em] text-forest uppercase mb-2.5">1. Base</h3>
+              <div id="builder-base-group" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-bold tracking-[0.16em] text-forest uppercase mb-2.5">2. Protein</h3>
+              <div id="builder-protein-group" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-bold tracking-[0.16em] text-forest uppercase mb-2.5">3. Vegetables</h3>
+              <div id="builder-veggies-group" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-bold tracking-[0.16em] text-forest uppercase mb-2.5">4. Toppings</h3>
+              <div id="builder-toppings-group" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-bold tracking-[0.16em] text-forest uppercase mb-2.5">5. Sauce</h3>
+              <div id="builder-sauce-group" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between rounded-3xl border border-creamBorder bg-white p-6 sm:p-8 lg:col-span-5">
+            <div class="space-y-4">
+              <div class="flex items-baseline justify-between border-b border-creamBorder pb-3">
+                <h3 class="font-editorial text-2xl font-bold text-forest">Bowl Summary</h3>
+                <span id="builder-price" class="font-editorial text-3xl font-bold text-forest">$13.50</span>
+              </div>
+
+              <dl class="space-y-2 text-xs">
+                <div class="flex justify-between gap-2">
+                  <dt class="text-inkMuted">Base</dt>
+                  <dd id="summary-base" class="font-semibold text-ink text-right">Quinoa</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-inkMuted">Protein</dt>
+                  <dd id="summary-protein" class="font-semibold text-ink text-right">Salmon</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-inkMuted">Vegetables</dt>
+                  <dd id="summary-veggies" class="font-semibold text-ink text-right">Avocado, Cucumber</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-inkMuted">Toppings</dt>
+                  <dd id="summary-toppings" class="font-semibold text-ink text-right">Pumpkin Seeds</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-inkMuted">Sauce</dt>
+                  <dd id="summary-sauce" class="font-semibold text-ink text-right">Lemon Tahini</dd>
+                </div>
+              </dl>
+
+              <div class="grid grid-cols-2 gap-3 border-t border-creamBorder pt-4 text-center">
+                <div class="rounded-xl bg-cream p-3 border border-creamBorder">
+                  <p id="builder-calories" class="font-editorial text-2xl font-bold text-forest">510</p>
+                  <p class="text-[11px] text-inkMuted">Calories</p>
+                </div>
+                <div class="rounded-xl bg-cream p-3 border border-creamBorder">
+                  <p id="builder-protein-g" class="font-editorial text-2xl font-bold text-forest">34g</p>
+                  <p class="text-[11px] text-inkMuted">Protein</p>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="add-builder-bowl-btn"
+              class="splash-btn mt-6 w-full rounded-full bg-forest px-6 py-3.5 text-xs font-bold tracking-[0.16em] text-cream uppercase"
+              data-splash="green"
+            >
+              <span class="relative z-10">Add Bowl to Cart</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. VIDEO & FOOD GALLERY -->
+    <section id="gallery" class="section-reveal border-b border-creamBorder bg-white py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-bold tracking-[0.2em] text-inkMuted uppercase">Kitchen Notes &amp; Prep</p>
+            <h2 class="mt-1 font-editorial text-4xl sm:text-5xl font-bold text-forest">Video &amp; Food Gallery</h2>
+          </div>
+          <p class="text-xs text-inkMuted">Select any card to preview recipe notes.</p>
+        </div>
+
+        <div id="gallery-cards" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
+    </section>
+
+    <!-- Simple Gallery Modal -->
+    <div id="gallery-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="gallery-modal-heading">
+      <div id="gallery-preview-backdrop" class="fixed inset-0 bg-forestDeep/55"></div>
+      <div class="relative z-10 w-full max-w-lg overflow-hidden rounded-3xl border border-creamBorder bg-cream shadow-xl">
+        <img id="gallery-preview-img" src="" alt="" class="h-56 w-full object-cover" />
+        <div class="p-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span id="gallery-preview-category" class="rounded-full bg-limeSoft px-3 py-1 text-[11px] font-bold text-forest uppercase"></span>
+            <button
+              type="button"
+              id="close-gallery-preview"
+              class="rounded-full border border-creamBorder bg-white px-3 py-1 text-xs font-semibold text-forest"
+            >
+              Close
+            </button>
+          </div>
+          <h3 id="gallery-modal-heading" class="font-editorial text-2xl font-bold text-forest"></h3>
+          <p id="gallery-preview-text" class="text-xs sm:text-sm leading-relaxed text-inkMuted"></p>
+          <p id="gallery-preview-prep" class="rounded-xl border border-creamBorder bg-white p-3.5 text-xs text-ink"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. WHY CHOOSE US -->
+    <section id="why-choose-us" class="section-reveal border-b border-creamBorder bg-cream py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 max-w-xl">
+          <p class="text-xs font-bold tracking-[0.2em] text-inkMuted uppercase">Our Promise</p>
+          <h2 class="mt-1 font-editorial text-4xl sm:text-5xl font-bold text-forest">Why Choose FRESHVIBE</h2>
+        </div>
+
+        <div id="why-choose-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5"></div>
+      </div>
+    </section>
+
+    <!-- 8. CUSTOMER REVIEWS -->
+    <section id="reviews" class="section-reveal border-b border-creamBorder bg-white py-16 sm:py-24">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 flex items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold tracking-[0.2em] text-inkMuted uppercase">Guest Stories</p>
+            <h2 class="mt-1 font-editorial text-4xl sm:text-5xl font-bold text-forest">Customer Reviews</h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="prev-review-btn"
+              class="splash-btn flex h-10 w-10 items-center justify-center rounded-full border border-creamBorder bg-cream text-forest font-semibold"
+              data-splash="green"
+              aria-label="Previous review"
+            >
+              <span class="relative z-10">&larr;</span>
+            </button>
+            <button
+              type="button"
+              id="next-review-btn"
+              class="splash-btn flex h-10 w-10 items-center justify-center rounded-full bg-forest text-cream font-semibold"
+              data-splash="orange"
+              aria-label="Next review"
+            >
+              <span class="relative z-10">&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="review-box" class="rounded-3xl border border-creamBorder bg-cream p-7 sm:p-10"></div>
+      </div>
+    </section>
+
+    <!-- 9. FINAL CTA -->
+    <section class="bg-cream py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 items-center gap-8 rounded-3xl border border-creamBorder bg-white p-6 sm:p-10 lg:grid-cols-12">
+          <div class="space-y-5 lg:col-span-7">
+            <p class="text-xs font-bold tracking-[0.2em] text-inkMuted uppercase">Fresh Every Day</p>
+            <h2 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.02] text-forest">
+              YOUR HEALTHY JOURNEY STARTS HERE.
+            </h2>
+            <p class="max-w-lg text-sm sm:text-base text-inkMuted">
+              Explore cold-pressed juices, vibrant smoothies, balanced bowls, and nourishing meals crafted to support your routine.
+            </p>
+            <div class="pt-1">
+              <a
+                href="#menu"
+                class="splash-btn inline-flex items-center justify-center rounded-full bg-forest px-8 py-3.5 text-xs font-bold tracking-[0.16em] text-cream uppercase"
+                data-splash="smoothie"
+              >
+                <span class="relative z-10">DISCOVER OUR MENU</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="food-hover-card overflow-hidden rounded-2xl border border-creamBorder" data-splash="orange">
+              <img
+                src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80"
+                alt="Fresh salad and fruit bowl"
+                class="food-photo-zoom h-64 sm:h-72 w-full object-cover"
+                onerror="this.src='https://placehold.co/700x500/FBF9F4/0F2A1E?text=FRESHVIBE'"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-creamBorder bg-cream py-10 text-xs text-inkMuted">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
+      <span class="font-editorial text-xl font-bold text-forest">FRESHVIBE</span>
+      <p>Clean ingredients, thoughtful nutrition, everyday balance.</p>
+      <div class="flex gap-5 font-semibold uppercase tracking-wider">
+        <a href="#menu" class="hover:text-forest">Menu</a>
+        <a href="#nutrition" class="hover:text-forest">Nutrition</a>
+        <a href="#bowl-builder" class="hover:text-forest">Bowls</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const touchDevice =
+        window.matchMedia('(hover: none), (pointer: coarse)').matches ||
+        'ontouchstart' in window ||
+        navigator.maxTouchPoints > 0;
+
+      const canRunSplash = () => !reducedMotion.matches && !touchDevice;
+
+      // =========================================================================
+      // SUBTLE PROCEDURAL MOTION CANVAS IN HERO (NO EXTERNAL VIDEO URLS)
+      // =========================================================================
+      const heroCanvas = document.getElementById('hero-ambient-canvas');
+      const heroSection = document.getElementById('hero');
+      const heroCtx = heroCanvas ? heroCanvas.getContext('2d') : null;
+      let ambientOrbs = [];
+
+      const resizeHeroCanvas = () => {
+        if (!heroCanvas || !heroSection || !heroCtx) return;
+        const rect = heroSection.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        heroCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        heroCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        if (ambientOrbs.length === 0) {
+          ambientOrbs = [
+            { x: rect.width * 0.78, y: rect.height * 0.28, r: 170, vx: 0.14, vy: 0.09, color: 'rgba(126, 217, 87, 0.14)' },
+            { x: rect.width * 0.62, y: rect.height * 0.72, r: 145, vx: -0.11, vy: -0.08, color: 'rgba(255, 138, 61, 0.11)' },
+            { x: rect.width * 0.22, y: rect.height * 0.22, r: 120, vx: 0.08, vy: 0.11, color: 'rgba(15, 42, 30, 0.05)' }
+          ];
+        }
+      };
+
+      resizeHeroCanvas();
+      window.addEventListener('resize', resizeHeroCanvas, { passive: true });
+
+      const drawHeroCanvas = () => {
+        if (!heroCtx || !heroCanvas || !heroSection) return;
+        const rect = heroSection.getBoundingClientRect();
+        heroCtx.clearRect(0, 0, rect.width, rect.height);
+
+        ambientOrbs.forEach((orb) => {
+          if (!reducedMotion.matches) {
+            orb.x += orb.vx;
+            orb.y += orb.vy;
+            if (orb.x < -orb.r * 0.5 || orb.x > rect.width + orb.r * 0.5) orb.vx *= -1;
+            if (orb.y < -orb.r * 0.5 || orb.y > rect.height + orb.r * 0.5) orb.vy *= -1;
+          }
+          const grad = heroCtx.createRadialGradient(orb.x, orb.y, 10, orb.x, orb.y, orb.r);
+          grad.addColorStop(0, orb.color);
+          grad.addColorStop(1, 'rgba(251, 249, 244, 0)');
+          heroCtx.fillStyle = grad;
+          heroCtx.beginPath();
+          heroCtx.arc(orb.x, orb.y, orb.r, 0, Math.PI * 2);
+          heroCtx.fill();
+        });
+
+        if (!reducedMotion.matches) {
+          requestAnimationFrame(drawHeroCanvas);
+        }
+      };
+      drawHeroCanvas();
+
+      // =========================================================================
+      // FOOD SPLASH HOVER EFFECTS (DROPLETS, FRUIT/LEAF PARTICLES, RIPPLE & TRAIL)
+      // =========================================================================
+      const fxLayer = document.getElementById('splash-fx-layer');
+      const MAX_FX = 95;
+      let fxCount = 0;
+
+      const FLAVOR_COLORS = {
+        strawberry: ['#EF4444', '#FB7185', '#FF8A3D'],
+        orange: ['#FF8A3D', '#FDBA74', '#FBBF24'],
+        green: ['#7ED957', '#22C55E', '#BEF264'],
+        smoothie: ['#7ED957', '#FF8A3D', '#EF4444', '#60A5FA']
+      };
+
+      const releaseNodeAfter = (el, ms) => {
+        fxCount++;
+        window.setTimeout(() => {
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+          fxCount = Math.max(0, fxCount - 1);
+        }, ms);
+      };
+
+      function triggerFoodSplash(x, y, flavor = 'green', count = 10) {
+        if (!canRunSplash() || !fxLayer) return;
+        const palette = FLAVOR_COLORS[flavor] || FLAVOR_COLORS.green;
+
+        // Juice ripple ring
+        if (fxCount < MAX_FX) {
+          const ripple = document.createElement('span');
+          ripple.className = 'splash-ripple';
+          ripple.style.width = '40px';
+          ripple.style.height = '40px';
+          ripple.style.left = `${x}px`;
+          ripple.style.top = `${y}px`;
+          ripple.style.borderColor = palette[0];
+          fxLayer.appendChild(ripple);
+          releaseNodeAfter(ripple, 740);
+        }
+
+        // Juice droplets & subtle leaf/fruit bits
+        for (let i = 0; i < count; i++) {
+          if (fxCount >= MAX_FX) break;
+          const isLeaf = i % 4 === 3;
+          const el = document.createElement('span');
+          el.className = isLeaf ? 'splash-leaf-chip' : 'splash-droplet';
+
+          const color = isLeaf ? '#7ED957' : palette[i % palette.length];
+          const w = isLeaf ? 8 + Math.random() * 4 : 5 + Math.random() * 6;
+          const h = isLeaf ? 5 + Math.random() * 3 : w * 1.15;
+
+          el.style.width = `${w}px`;
+          el.style.height = `${h}px`;
+          el.style.left = `${x}px`;
+          el.style.top = `${y}px`;
+          el.style.background = isLeaf
+            ? color
+            : `radial-gradient(circle at 30% 30%, #FFFFFF 0%, ${color} 65%)`;
+
+          fxLayer.appendChild(el);
+
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+          const speed = 45 + Math.random() * 85;
+          const vx = Math.cos(angle) * speed;
+          const vy = Math.sin(angle) * speed - 18;
+          const gravity = 210;
+          const duration = 480 + Math.random() * 200;
+          const start = performance.now();
+
+          releaseNodeAfter(el, duration + 40);
+
+          const step = (now) => {
+            if (!canRunSplash() || !el.parentNode) return;
+            const elapsed = now - start;
+            const t = Math.min(1, elapsed / duration);
+            const sec = elapsed / 1000;
+            const dx = vx * sec * (1 - t * 0.2);
+            const dy = vy * sec * (1 - t * 0.2) + 0.5 * gravity * sec * sec;
+            const scale = Math.max(0.25, 1 - t * 0.7);
+            const opacity = Math.max(0, 1 - Math.pow(t, 1.25));
+
+            el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) rotate(${(t * 90).toFixed(0)}deg) scale(${scale.toFixed(2)})`;
+            el.style.opacity = opacity.toFixed(2);
+
+            if (t < 1) requestAnimationFrame(step);
+          };
+
+          requestAnimationFrame(step);
+        }
+      }
+
+      const wireSplashElements = () => {
+        document.querySelectorAll('.food-hover-card').forEach((card) => {
+          if (card.dataset.splashWired) return;
+          card.dataset.splashWired = '1';
+
+          card.addEventListener('pointerenter', (e) => {
+            if (!canRunSplash()) return;
+            card.classList.add('is-hovered');
+            triggerFoodSplash(e.clientX, e.clientY, card.dataset.splash || 'green', 10);
+          });
+
+          card.addEventListener('click', (e) => {
+            if (!canRunSplash()) return;
+            const rect = card.getBoundingClientRect();
+            triggerFoodSplash(
+              e.clientX || rect.left + rect.width * 0.5,
+              e.clientY || rect.top + rect.height * 0.5,
+              card.dataset.splash || 'smoothie',
+              12
+            );
+          });
+
+          card.addEventListener('pointerleave', () => {
+            card.classList.remove('is-hovered');
+          });
+        });
+
+        document.querySelectorAll('.splash-btn').forEach((btn) => {
+          if (btn.dataset.btnWired) return;
+          btn.dataset.btnWired = '1';
+
+          btn.addEventListener('pointerenter', (e) => {
+            if (!canRunSplash()) return;
+            const rect = btn.getBoundingClientRect();
+            const wave = document.createElement('span');
+            wave.className = 'btn-liquid-wave';
+            const size = Math.max(rect.width, rect.height);
+            wave.style.width = `${size}px`;
+            wave.style.height = `${size}px`;
+            wave.style.left = `${e.clientX - rect.left}px`;
+            wave.style.top = `${e.clientY - rect.top}px`;
+            btn.appendChild(wave);
+            window.setTimeout(() => wave.remove(), 680);
+
+            triggerFoodSplash(e.clientX, e.clientY, btn.dataset.splash || 'smoothie', 7);
+          });
+        });
+      };
+
+      wireSplashElements();
+
+      // Subtle Cursor Trail
+      const trailQueue = [];
+      let lastTrailTime = 0;
+
+      window.addEventListener(
+        'mousemove',
+        (e) => {
+          if (!canRunSplash() || !fxLayer || fxCount >= MAX_FX) return;
+          const now = performance.now();
+          if (now - lastTrailTime < 34) return;
+          lastTrailTime = now;
+
+          const dot = document.createElement('span');
+          dot.className = 'trail-particle';
+          const size = 4 + Math.random() * 3.5;
+          dot.style.width = `${size}px`;
+          dot.style.height = `${size}px`;
+          dot.style.left = `${e.clientX}px`;
+          dot.style.top = `${e.clientY}px`;
+          dot.style.background = Math.random() > 0.35 ? '#7ED957' : '#FF8A3D';
+          fxLayer.appendChild(dot);
+
+          fxCount++;
+          trailQueue.push({
+            el: dot,
+            dy: 0,
+            vy: -0.35,
+            age: 0,
+            maxAge: 380
+          });
+        },
+        { passive: true }
+      );
+
+      let prevFrame = performance.now();
+      const updateTrail = (now) => {
+        const dt = Math.min(40, now - prevFrame);
+        prevFrame = now;
+
+        if (canRunSplash() && trailQueue.length > 0) {
+          for (let i = trailQueue.length - 1; i >= 0; i--) {
+            const p = trailQueue[i];
+            p.age += dt;
+            const t = p.age / p.maxAge;
+            if (t >= 1 || !p.el.parentNode) {
+              if (p.el.parentNode) p.el.parentNode.removeChild(p.el);
+              fxCount = Math.max(0, fxCount - 1);
+              trailQueue.splice(i, 1);
+              continue;
+            }
+            p.dy += p.vy * (dt / 16);
+            p.el.style.transform = `translate3d(0, ${p.dy.toFixed(1)}px, 0) scale(${(1 - t * 0.75).toFixed(2)})`;
+            p.el.style.opacity = ((1 - t) * 0.7).toFixed(2);
+          }
+        }
+        requestAnimationFrame(updateTrail);
+      };
+      requestAnimationFrame(updateTrail);
+
+      // Section Reveal
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll('.section-reveal').forEach((sec) => revealObserver.observe(sec));
+
+      // =========================================================================
+      // HERO FEATURE BLEND SWITCHER
+      // =========================================================================
+      const HERO_BLENDS = {
+        berry: {
+          title: 'Wild Berry & Chia Smoothie',
+          sub: 'Strawberries, blueberries, banana & almond milk',
+          cal: '275 kcal • 15g Protein',
+          splash: 'strawberry',
+          img: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=1100&q=80'
+        },
+        citrus: {
+          title: 'Cold-Pressed Citrus & Ginger',
+          sub: 'Valencia oranges, fresh ginger & golden turmeric',
+          cal: '140 kcal • 3g Protein',
+          splash: 'orange',
+          img: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=1100&q=80'
+        },
+        greens: {
+          title: 'Green Avocado & Greens Blend',
+          sub: 'Baby spinach, ripe avocado, lime & mint',
+          cal: '295 kcal • 14g Protein',
+          splash: 'green',
+          img: 'https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=1100&q=80'
+        }
+      };
+
+      document.querySelectorAll('.hero-blend-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const key = btn.dataset.blend || 'berry';
+          const item = HERO_BLENDS[key] || HERO_BLENDS.berry;
+
+          document.querySelectorAll('.hero-blend-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'hero-blend-btn rounded-full bg-forest px-3.5 py-1.5 text-xs font-semibold text-cream transition'
+              : 'hero-blend-btn rounded-full border border-creamBorder bg-white px-3.5 py-1.5 text-xs font-semibold text-ink hover:border-forest transition';
+          });
+
+          const imgEl = document.getElementById('hero-showcase-img');
+          const titleEl = document.getElementById('hero-blend-title');
+          const subEl = document.getElementById('hero-blend-sub');
+          const calEl = document.getElementById('hero-blend-cal');
+          const cardEl = document.getElementById('hero-showcase-card');
+
+          if (imgEl) imgEl.src = item.img;
+          if (titleEl) titleEl.textContent = item.title;
+          if (subEl) subEl.textContent = item.sub;
+          if (calEl) calEl.textContent = item.cal;
+          if (cardEl) cardEl.dataset.splash = item.splash;
+
+          triggerFoodSplash(e.clientX || window.innerWidth * 0.65, e.clientY || 300, item.splash, 12);
+        });
+      });
+
+      // =========================================================================
+      // MOBILE DRAWER & CART STATE
+      // =========================================================================
+      const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+      document.getElementById('mobile-nav-open')?.addEventListener('click', () => mobileNavDrawer?.classList.remove('hidden'));
+      document.getElementById('mobile-nav-close')?.addEventListener('click', () => mobileNavDrawer?.classList.add('hidden'));
+      document.getElementById('mobile-nav-backdrop')?.addEventListener('click', () => mobileNavDrawer?.classList.add('hidden'));
+      document.querySelectorAll('.mobile-link').forEach((a) => {
+        a.addEventListener('click', () => mobileNavDrawer?.classList.add('hidden'));
+      });
+
+      let cart = [];
+      const favorites = new Set();
+      let activeCategory = 'All';
+      let favoritesOnly = false;
+
+      const cartDrawer = document.getElementById('cart-drawer');
+      const cartItemsEl = document.getElementById('cart-items');
+      const cartSubtotalEl = document.getElementById('cart-subtotal');
+      const cartCountEl = document.getElementById('cart-count');
+      const favCountEl = document.getElementById('favorites-count');
+      const orderConfirmEl = document.getElementById('cart-order-confirmation');
+
+      document.getElementById('open-cart-btn')?.addEventListener('click', () => cartDrawer?.classList.remove('hidden'));
+      document.getElementById('close-cart-btn')?.addEventListener('click', () => cartDrawer?.classList.add('hidden'));
+      document.getElementById('cart-backdrop')?.addEventListener('click', () => cartDrawer?.classList.add('hidden'));
+
+      const addToCart = (entry) => {
+        if (orderConfirmEl) orderConfirmEl.classList.add('hidden');
+        const found = cart.find((c) => c.id === entry.id);
+        if (found) found.qty += 1;
+        else cart.push({ ...entry, qty: 1 });
+        renderCart();
+      };
+
+      const renderCart = () => {
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+        if (cartCountEl) cartCountEl.textContent = String(totalQty);
+        if (cartSubtotalEl) cartSubtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+        if (!cartItemsEl) return;
+
+        if (cart.length === 0) {
+          cartItemsEl.innerHTML = `
+            <div class="rounded-2xl border border-creamBorder bg-white p-8 text-center text-xs text-inkMuted">
+              Your bag is currently empty. Add a dish from the menu or build a custom bowl.
+            </div>
+          `;
+          return;
+        }
+
+        cartItemsEl.innerHTML = cart
+          .map(
+            (item, i) => `
+              <div class="flex items-center justify-between gap-3 rounded-2xl border border-creamBorder bg-white p-3.5">
+                <div>
+                  <p class="text-sm font-semibold text-forest">${item.name}</p>
+                  <p class="text-[11px] text-inkMuted">${item.meta} &bull; $${item.price.toFixed(2)}</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-dec="${i}" class="h-7 w-7 rounded-full border border-creamBorder text-xs font-bold text-forest">-</button>
+                  <span class="min-w-4 text-center text-xs font-bold">${item.qty}</span>
+                  <button type="button" data-inc="${i}" class="h-7 w-7 rounded-full bg-forest text-xs font-bold text-cream">+</button>
+                </div>
+              </div>
+            `
+          )
+          .join('');
+
+        cartItemsEl.querySelectorAll('[data-dec]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const idx = Number(b.dataset.dec);
+            if (!cart[idx]) return;
+            cart[idx].qty -= 1;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            renderCart();
+          });
+        });
+
+        cartItemsEl.querySelectorAll('[data-inc]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const idx = Number(b.dataset.inc);
+            if (!cart[idx]) return;
+            cart[idx].qty += 1;
+            renderCart();
+          });
+        });
+      };
+
+      document.getElementById('place-order-btn')?.addEventListener('click', () => {
+        if (cart.length === 0) return;
+        cart = [];
+        renderCart();
+        if (orderConfirmEl) orderConfirmEl.classList.remove('hidden');
+      });
+
+      renderCart();
+
+      // =========================================================================
+      // CAROUSEL (5 CATEGORIES)
+      // =========================================================================
+      const slides = Array.from(document.querySelectorAll('.carousel-slide'));
+      const dots = Array.from(document.querySelectorAll('.carousel-dot'));
+      let slideIdx = 0;
+
+      const goToSlide = (index) => {
+        slideIdx = (index + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === slideIdx));
+        dots.forEach((d, i) => {
+          if (i === slideIdx) {
+            d.classList.remove('w-2.5', 'bg-creamBorder');
+            d.classList.add('w-7', 'bg-forest');
+          } else {
+            d.classList.remove('w-7', 'bg-forest');
+            d.classList.add('w-2.5', 'bg-creamBorder');
+          }
+        });
+      };
+
+      document.getElementById('prev-slide-btn')?.addEventListener('click', () => goToSlide(slideIdx - 1));
+      document.getElementById('next-slide-btn')?.addEventListener('click', () => goToSlide(slideIdx + 1));
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => goToSlide(Number(dot.dataset.dot || 0)));
+      });
+
+      // =========================================================================
+      // HEALTHY FOOD MENU
+      // =========================================================================
+      const MENU_CATALOG = [
+        {
+          id: 'item-1',
+          name: 'Berry Radiant Smoothie',
+          category: 'Smoothies',
+          splash: 'strawberry',
+          price: 9.5,
+          calories: 280,
+          protein: '16g',
+          desc: 'Strawberries, blueberries, banana, chia seeds, and unsweetened almond milk.',
+          img: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/600x420/FBF9F4/0F2A1E?text=Berry+Smoothie'
+        },
+        {
+          id: 'item-2',
+          name: 'Emerald Greens Bowl',
+          category: 'Bowls',
+          splash: 'green',
+          price: 14.0,
+          calories: 430,
+          protein: '22g',
+          desc: 'Organic quinoa, ripe avocado, cucumber, baby greens, and lemon herb dressing.',
+          img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/600x420/FBF9F4/0F2A1E?text=Greens+Bowl'
+        },
+        {
+          id: 'item-3',
+          name: 'Citrus Salmon Plate',
+          category: 'Protein Meals',
+          splash: 'orange',
+          price: 18.5,
+          calories: 510,
+          protein: '41g',
+          desc: 'Oven-roasted wild salmon, sweet potato wedges, broccoli, and orange glaze.',
+          img: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/600x420/FBF9F4/0F2A1E?text=Salmon+Plate'
+        },
+        {
+          id: 'item-4',
+          name: 'Valencia Citrus Press',
+          category: 'Juices',
+          splash: 'orange',
+          price: 7.5,
+          calories: 140,
+          protein: '3g',
+          desc: 'Cold-pressed sweet oranges, fresh ginger root, and a touch of turmeric.',
+          img: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/600x420/FBF9F4/0F2A1E?text=Citrus+Juice'
+        },
+        {
+          id: 'item-5',
+          name: 'Seed & Berry Oat Bites',
+          category: 'Snacks',
+          splash: 'green',
+          price: 6.5,
+          calories: 215,
+          protein: '10g',
+          desc: 'Rolled oats, pumpkin seeds, almonds, dried berries, and organic honey.',
+          img: 'https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/600x420/FBF9F4/0F2A1E?text=Oat+Bites'
+        },
+        {
+          id: 'item-6',
+          name: 'Herb Chicken Harvest Bowl',
+          category: 'Protein Meals',
+          splash: 'green',
+          price: 16.0,
+          calories: 485,
+          protein: '38g',
+          desc: 'Grilled herb chicken, brown rice, cherry tomatoes, spinach, and avocado.',
+          img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/600x420/FBF9F4/0F2A1E?text=Harvest+Bowl'
+        }
+      ];
+
+      const menuGridEl = document.getElementById('menu-grid');
+
+      const renderMenuCatalog = () => {
+        if (favCountEl) favCountEl.textContent = String(favorites.size);
+        if (!menuGridEl) return;
+
+        const list = MENU_CATALOG.filter((item) => {
+          const catOk = activeCategory === 'All' || item.category === activeCategory;
+          const favOk = !favoritesOnly || favorites.has(item.id);
+          return catOk && favOk;
+        });
+
+        if (list.length === 0) {
+          menuGridEl.innerHTML = `
+            <div class="col-span-full rounded-2xl border border-creamBorder bg-white p-10 text-center text-xs text-inkMuted">
+              No items match this filter yet.
+            </div>
+          `;
+          return;
+        }
+
+        menuGridEl.innerHTML = list
+          .map((item) => {
+            const isFav = favorites.has(item.id);
+            return `
+              <article class="food-hover-card flex flex-col justify-between overflow-hidden rounded-2xl border border-creamBorder bg-white" data-splash="${item.splash}">
+                <div>
+                  <div class="relative overflow-hidden">
+                    <img
+                      src="${item.img}"
+                      alt="${item.name}"
+                      class="food-photo-zoom h-48 w-full object-cover"
+                      onerror="this.src='${item.fallback}'"
+                    />
+                    <button
+                      type="button"
+                      data-fav="${item.id}"
+                      class="fav-btn absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full border border-creamBorder bg-cream/95 text-sm transition ${isFav ? 'text-orangeSoft' : 'text-inkMuted hover:text-orangeSoft'}"
+                      aria-label="Toggle favorite for ${item.name}"
+                      aria-pressed="${isFav}"
+                    >
+                      &#9829;
+                    </button>
+                  </div>
+                  <div class="p-5">
+                    <div class="flex items-baseline justify-between gap-2">
+                      <span class="text-[11px] font-semibold tracking-wider text-inkMuted uppercase">${item.category}</span>
+                      <span class="font-editorial text-xl font-bold text-forest">$${item.price.toFixed(2)}</span>
+                    </div>
+                    <h3 class="mt-1 font-editorial text-2xl font-bold text-forest">${item.name}</h3>
+                    <p class="mt-1.5 text-xs leading-relaxed text-inkMuted">${item.desc}</p>
+                    <div class="mt-4 flex items-center gap-2 border-t border-creamBorder pt-3 text-[11px] font-semibold text-ink">
+                      <span class="rounded-full bg-cream px-2.5 py-1 border border-creamBorder">${item.calories} kcal</span>
+                      <span class="rounded-full bg-limeSoft px-2.5 py-1 text-forest">${item.protein} protein</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="px-5 pb-5">
+                  <button
+                    type="button"
+                    data-add="${item.id}"
+                    class="add-menu-btn splash-btn w-full rounded-full bg-forest px-4 py-3 text-xs font-bold tracking-[0.14em] text-cream uppercase"
+                    data-splash="${item.splash}"
+                  >
+                    <span class="relative z-10">Add to Cart</span>
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        wireSplashElements();
+
+        menuGridEl.querySelectorAll('.fav-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.dataset.fav;
+            if (!id) return;
+            const added = !favorites.has(id);
+            if (added) favorites.add(id);
+            else favorites.delete(id);
+            triggerFoodSplash(e.clientX || 300, e.clientY || 200, 'strawberry', 8);
+            renderMenuCatalog();
+          });
+        });
+
+        menuGridEl.querySelectorAll('.add-menu-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            const item = MENU_CATALOG.find((m) => m.id === btn.dataset.add);
+            if (!item) return;
+            triggerFoodSplash(e.clientX || 300, e.clientY || 300, item.splash, 10);
+            addToCart({
+              id: item.id,
+              name: item.name,
+              price: item.price,
+              meta: `${item.calories} kcal • ${item.protein} protein`
+            });
+          });
+        });
+      };
+
+      document.querySelectorAll('.menu-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          favoritesOnly = false;
+          activeCategory = btn.dataset.cat || 'All';
+          document.querySelectorAll('.menu-filter-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'menu-filter-btn rounded-full bg-forest px-4 py-2 text-xs font-semibold tracking-wider text-cream uppercase'
+              : 'menu-filter-btn rounded-full border border-creamBorder bg-white px-4 py-2 text-xs font-semibold tracking-wider text-ink hover:border-forest uppercase';
+          });
+          renderMenuCatalog();
+        });
+      });
+
+      document.getElementById('favorites-filter-btn')?.addEventListener('click', () => {
+        favoritesOnly = !favoritesOnly;
+        renderMenuCatalog();
+        document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      renderMenuCatalog();
+
+      // =========================================================================
+      // NUTRITION FACTS (COUNTERS + MACRO BAR CHART)
+      // =========================================================================
+      const NUTRITION_ITEMS = {
+        'green-glow': {
+          name: 'Emerald Greens Bowl',
+          serving: '440 g serving',
+          calories: 430,
+          protein: 22,
+          carbs: 44,
+          fats: 18,
+          fiber: 11
+        },
+        'berry-blend': {
+          name: 'Berry Radiant Smoothie',
+          serving: '400 ml serving',
+          calories: 280,
+          protein: 16,
+          carbs: 36,
+          fats: 8,
+          fiber: 8
+        },
+        'salmon-meal': {
+          name: 'Citrus Salmon Plate',
+          serving: '480 g serving',
+          calories: 510,
+          protein: 41,
+          carbs: 38,
+          fats: 21,
+          fiber: 8
+        },
+        'citrus-juice': {
+          name: 'Valencia Citrus Press',
+          serving: '350 ml serving',
+          calories: 140,
+          protein: 3,
+          carbs: 31,
+          fats: 1,
+          fiber: 2
+        }
+      };
+
+      const animateCounter = (el, target, suffix = '') => {
+        if (!el) return;
+        const from = parseInt(el.textContent, 10) || 0;
+        if (reducedMotion.matches) {
+          el.textContent = `${target}${suffix}`;
+          return;
+        }
+        const duration = 450;
+        const start = performance.now();
+        const tick = (now) => {
+          const p = Math.min(1, (now - start) / duration);
+          const val = Math.round(from + (target - from) * (1 - Math.pow(1 - p, 3)));
+          el.textContent = `${val}${suffix}`;
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+
+      const renderNutrition = (key) => {
+        const d = NUTRITION_ITEMS[key] || NUTRITION_ITEMS['green-glow'];
+        document.getElementById('nutrition-item-name').textContent = d.name;
+        document.getElementById('nutrition-serving').textContent = d.serving;
+
+        animateCounter(document.getElementById('macro-calories'), d.calories, '');
+        animateCounter(document.getElementById('macro-protein'), d.protein, 'g');
+        animateCounter(document.getElementById('macro-carbs'), d.carbs, 'g');
+        animateCounter(document.getElementById('macro-fats'), d.fats, 'g');
+        animateCounter(document.getElementById('macro-fiber'), d.fiber, 'g');
+
+        const barsEl = document.getElementById('nutrition-chart-bars');
+        if (!barsEl) return;
+
+        const macros = [
+          { label: 'Protein', grams: d.protein, max: 50, barClass: 'bg-forest' },
+          { label: 'Carbohydrates', grams: d.carbs, max: 60, barClass: 'bg-limeVibe' },
+          { label: 'Healthy Fats', grams: d.fats, max: 30, barClass: 'bg-orangeSoft' },
+          { label: 'Fiber', grams: d.fiber, max: 20, barClass: 'bg-forestSoft' }
+        ];
+
+        barsEl.innerHTML = macros
+          .map((m) => {
+            const pct = Math.min(100, Math.round((m.grams / m.max) * 100));
+            return `
+              <div>
+                <div class="mb-1.5 flex justify-between text-xs font-semibold">
+                  <span class="text-ink">${m.label}</span>
+                  <span class="text-forest">${m.grams}g</span>
+                </div>
+                <div class="h-2.5 w-full overflow-hidden rounded-full bg-cream border border-creamBorder">
+                  <div class="h-full rounded-full ${m.barClass} transition-all duration-500" style="width: ${pct}%;"></div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      };
+
+      document.querySelectorAll('.nutrition-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.nutrition-tab-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'nutrition-tab-btn rounded-full bg-forest px-4 py-2 text-xs font-semibold text-cream uppercase'
+              : 'nutrition-tab-btn rounded-full border border-creamBorder bg-cream px-4 py-2 text-xs font-semibold text-ink hover:border-forest uppercase';
+          });
+          renderNutrition(btn.dataset.nutrition || 'green-glow');
+        });
+      });
+
+      renderNutrition('green-glow');
+
+      // =========================================================================
+      // BUILD YOUR OWN HEALTHY BOWL
+      // =========================================================================
+      const BOWL_OPTIONS = {
+        bases: [
+          { id: 'rice', label: 'Rice', price: 0, cal: 150, pro: 4 },
+          { id: 'quinoa', label: 'Quinoa', price: 1.0, cal: 165, pro: 6 },
+          { id: 'lettuce', label: 'Lettuce', price: 0, cal: 40, pro: 2 }
+        ],
+        proteins: [
+          { id: 'chicken', label: 'Chicken', price: 3.5, cal: 185, pro: 31 },
+          { id: 'salmon', label: 'Salmon', price: 4.5, cal: 220, pro: 25 },
+          { id: 'eggs', label: 'Eggs', price: 2.5, cal: 145, pro: 13 },
+          { id: 'tofu', label: 'Tofu', price: 2.5, cal: 135, pro: 14 }
+        ],
+        vegetables: [
+          { id: 'avocado', label: 'Avocado', price: 1.5, cal: 115, pro: 1.5 },
+          { id: 'cucumber', label: 'Cucumber', price: 0.5, cal: 20, pro: 1 },
+          { id: 'spinach', label: 'Spinach', price: 0.5, cal: 18, pro: 2 },
+          { id: 'tomatoes', label: 'Tomatoes', price: 0.75, cal: 25, pro: 1 }
+        ],
+        toppings: [
+          { id: 'seeds', label: 'Pumpkin Seeds', price: 1.0, cal: 90, pro: 4 },
+          { id: 'almonds', label: 'Almonds', price: 1.0, cal: 85, pro: 3 },
+          { id: 'berries', label: 'Pomegranate', price: 1.25, cal: 65, pro: 1 }
+        ],
+        sauces: [
+          { id: 'tahini', label: 'Lemon Tahini', price: 0.75, cal: 80, pro: 2 },
+          { id: 'citrus', label: 'Citrus Vinaigrette', price: 0.5, cal: 65, pro: 0 },
+          { id: 'herb', label: 'Herb Yogurt', price: 0.5, cal: 55, pro: 3 }
+        ]
+      };
+
+      const bowlSelection = {
+        base: 'quinoa',
+        protein: 'salmon',
+        vegetables: ['avocado', 'cucumber'],
+        toppings: ['seeds'],
+        sauce: 'tahini',
+        starterPrice: 8.5
+      };
+
+      const renderBowl = () => {
+        const baseGroup = document.getElementById('builder-base-group');
+        const proGroup = document.getElementById('builder-protein-group');
+        const vegGroup = document.getElementById('builder-veggies-group');
+        const topGroup = document.getElementById('builder-toppings-group');
+        const sauceGroup = document.getElementById('builder-sauce-group');
+
+        if (baseGroup) {
+          baseGroup.innerHTML = BOWL_OPTIONS.bases
+            .map((b) => `<button type="button" data-b="${b.id}" class="rounded-full border px-4 py-2 text-xs font-semibold transition ${bowlSelection.base === b.id ? 'border-forest bg-forest text-cream' : 'border-creamBorder bg-cream text-ink hover:border-forest'}">${b.label}${b.price ? ` (+$${b.price.toFixed(2)})` : ''}</button>`)
+            .join('');
+        }
+
+        if (proGroup) {
+          proGroup.innerHTML = BOWL_OPTIONS.proteins
+            .map((p) => `<button type="button" data-p="${p.id}" class="rounded-full border px-4 py-2 text-xs font-semibold transition ${bowlSelection.protein === p.id ? 'border-forest bg-forest text-cream' : 'border-creamBorder bg-cream text-ink hover:border-forest'}">${p.label} (+$${p.price.toFixed(2)})</button>`)
+            .join('');
+        }
+
+        if (vegGroup) {
+          vegGroup.innerHTML = BOWL_OPTIONS.vegetables
+            .map((v) => {
+              const on = bowlSelection.vegetables.includes(v.id);
+              return `<button type="button" data-v="${v.id}" class="rounded-full border px-4 py-2 text-xs font-semibold transition ${on ? 'border-forest bg-limeSoft text-forest' : 'border-creamBorder bg-cream text-ink hover:border-forest'}">${v.label}</button>`;
+            })
+            .join('');
+        }
+
+        if (topGroup) {
+          topGroup.innerHTML = BOWL_OPTIONS.toppings
+            .map((t) => {
+              const on = bowlSelection.toppings.includes(t.id);
+              return `<button type="button" data-t="${t.id}" class="rounded-full border px-4 py-2 text-xs font-semibold transition ${on ? 'border-orangeSoft bg-orangeTint text-forest' : 'border-creamBorder bg-cream text-ink hover:border-forest'}">${t.label}</button>`;
+            })
+            .join('');
+        }
+
+        if (sauceGroup) {
+          sauceGroup.innerHTML = BOWL_OPTIONS.sauces
+            .map((s) => `<button type="button" data-s="${s.id}" class="rounded-full border px-4 py-2 text-xs font-semibold transition ${bowlSelection.sauce === s.id ? 'border-forest bg-forest text-cream' : 'border-creamBorder bg-cream text-ink hover:border-forest'}">${s.label}</button>`)
+            .join('');
+        }
+
+        baseGroup?.querySelectorAll('[data-b]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            bowlSelection.base = btn.dataset.b;
+            renderBowl();
+          });
+        });
+
+        proGroup?.querySelectorAll('[data-p]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            bowlSelection.protein = btn.dataset.p;
+            renderBowl();
+          });
+        });
+
+        vegGroup?.querySelectorAll('[data-v]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.v;
+            bowlSelection.vegetables = bowlSelection.vegetables.includes(id)
+              ? bowlSelection.vegetables.filter((x) => x !== id)
+              : [...bowlSelection.vegetables, id];
+            renderBowl();
+          });
+        });
+
+        topGroup?.querySelectorAll('[data-t]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.t;
+            bowlSelection.toppings = bowlSelection.toppings.includes(id)
+              ? bowlSelection.toppings.filter((x) => x !== id)
+              : [...bowlSelection.toppings, id];
+            renderBowl();
+          });
+        });
+
+        sauceGroup?.querySelectorAll('[data-s]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            bowlSelection.sauce = btn.dataset.s;
+            renderBowl();
+          });
+        });
+
+        const baseObj = BOWL_OPTIONS.bases.find((b) => b.id === bowlSelection.base) || BOWL_OPTIONS.bases[0];
+        const proObj = BOWL_OPTIONS.proteins.find((p) => p.id === bowlSelection.protein) || BOWL_OPTIONS.proteins[0];
+        const sauceObj = BOWL_OPTIONS.sauces.find((s) => s.id === bowlSelection.sauce) || BOWL_OPTIONS.sauces[0];
+        const vegList = BOWL_OPTIONS.vegetables.filter((v) => bowlSelection.vegetables.includes(v.id));
+        const topList = BOWL_OPTIONS.toppings.filter((t) => bowlSelection.toppings.includes(t.id));
+
+        const totalPrice =
+          bowlSelection.starterPrice +
+          baseObj.price +
+          proObj.price +
+          sauceObj.price +
+          vegList.reduce((acc, x) => acc + x.price, 0) +
+          topList.reduce((acc, x) => acc + x.price, 0);
+
+        const totalCal = Math.round(
+          baseObj.cal + proObj.cal + sauceObj.cal + vegList.reduce((acc, x) => acc + x.cal, 0) + topList.reduce((acc, x) => acc + x.cal, 0)
+        );
+        const totalPro = Math.round(
+          baseObj.pro + proObj.pro + sauceObj.pro + vegList.reduce((acc, x) => acc + x.pro, 0) + topList.reduce((acc, x) => acc + x.pro, 0)
+        );
+
+        document.getElementById('builder-price').textContent = `$${totalPrice.toFixed(2)}`;
+        document.getElementById('summary-base').textContent = baseObj.label;
+        document.getElementById('summary-protein').textContent = proObj.label;
+        document.getElementById('summary-veggies').textContent = vegList.length ? vegList.map((v) => v.label).join(', ') : 'None';
+        document.getElementById('summary-toppings').textContent = topList.length ? topList.map((t) => t.label).join(', ') : 'None';
+        document.getElementById('summary-sauce').textContent = sauceObj.label;
+        document.getElementById('builder-calories').textContent = String(totalCal);
+        document.getElementById('builder-protein-g').textContent = `${totalPro}g`;
+
+        return {
+          title: `Custom ${baseObj.label} & ${proObj.label} Bowl`,
+          price: totalPrice,
+          meta: `${totalCal} kcal • ${totalPro}g protein`
+        };
+      };
+
+      const readBowlSummary = () => renderBowl();
+      renderBowl();
+
+      document.getElementById('add-builder-bowl-btn')?.addEventListener('click', (e) => {
+        const info = readBowlSummary();
+        triggerFoodSplash(e.clientX || 400, e.clientY || 400, 'green', 12);
+        addToCart({
+          id: `bowl-${Date.now()}`,
+          name: info.title,
+          price: info.price,
+          meta: info.meta
+        });
+        cartDrawer?.classList.remove('hidden');
+      });
+
+      // =========================================================================
+      // VIDEO & FOOD GALLERY + SIMPLE MODAL
+      // =========================================================================
+      const GALLERY_ITEMS = [
+        {
+          category: 'Recipes',
+          title: 'Berry Chia Morning Bowl',
+          splash: 'strawberry',
+          img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/600x420/FBF9F4/0F2A1E?text=Berry+Chia+Bowl',
+          desc: 'Layered chia pudding topped with fresh strawberries, blueberries, and toasted oats.',
+          prep: 'Prep tip: Soak chia seeds in almond milk for at least 3 hours before layering fruit.'
+        },
+        {
+          category: 'Smoothie Prep',
+          title: 'Silky Green Blend',
+          splash: 'green',
+          img: 'https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/600x420/FBF9F4/0F2A1E?text=Green+Blend',
+          desc: 'Leafy greens blended smooth with sweet mango, coconut water, and fresh lime.',
+          prep: 'Prep tip: Blend greens with liquid first for a smooth, fiber-rich texture.'
+        },
+        {
+          category: 'Fresh Ingredients',
+          title: 'Morning Produce Selection',
+          splash: 'orange',
+          img: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/600x420/FBF9F4/0F2A1E?text=Fresh+Produce',
+          desc: 'Crisp seasonal vegetables and bright citrus prepped each morning for peak flavor.',
+          prep: 'Prep tip: Keep herbs and citrus chilled until right before serving.'
+        },
+        {
+          category: 'Meal Prep',
+          title: 'Balanced Weekly Bowls',
+          splash: 'smoothie',
+          img: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/600x420/FBF9F4/0F2A1E?text=Meal+Prep',
+          desc: 'Portioned whole grains, lean proteins, and roasted vegetables for effortless lunches.',
+          prep: 'Prep tip: Store dressings separately and toss right before eating.'
+        }
+      ];
+
+      const galleryCardsEl = document.getElementById('gallery-cards');
+      const galleryModalEl = document.getElementById('gallery-preview-modal');
+
+      if (galleryCardsEl) {
+        galleryCardsEl.innerHTML = GALLERY_ITEMS.map(
+          (g, idx) => `
+            <article class="food-hover-card cursor-pointer overflow-hidden rounded-2xl border border-creamBorder bg-cream" data-splash="${g.splash}" data-gidx="${idx}">
+              <div class="overflow-hidden">
+                <img
+                  src="${g.img}"
+                  alt="${g.title}"
+                  class="food-photo-zoom h-44 w-full object-cover"
+                  onerror="this.src='${g.fallback}'"
+                />
+              </div>
+              <div class="p-4">
+                <span class="text-[10px] font-bold tracking-[0.16em] text-inkMuted uppercase">${g.category}</span>
+                <h3 class="mt-1 font-editorial text-xl font-bold text-forest">${g.title}</h3>
+                <p class="mt-1 text-xs text-inkMuted line-clamp-2">${g.desc}</p>
+              </div>
+            </article>
+          `
+        ).join('');
+
+        wireSplashElements();
+
+        galleryCardsEl.querySelectorAll('[data-gidx]').forEach((card) => {
+          card.addEventListener('click', () => {
+            const item = GALLERY_ITEMS[Number(card.dataset.gidx)];
+            if (!item || !galleryModalEl) return;
+            const img = document.getElementById('gallery-preview-img');
+            img.src = item.img;
+            img.alt = item.title;
+            img.onerror = () => {
+              img.src = item.fallback;
+            };
+            document.getElementById('gallery-preview-category').textContent = item.category;
+            document.getElementById('gallery-modal-heading').textContent = item.title;
+            document.getElementById('gallery-preview-text').textContent = item.desc;
+            document.getElementById('gallery-preview-prep').textContent = item.prep;
+            galleryModalEl.classList.remove('hidden');
+            galleryModalEl.classList.add('flex');
+          });
+        });
+      }
+
+      const closeGallery = () => {
+        galleryModalEl?.classList.add('hidden');
+        galleryModalEl?.classList.remove('flex');
+      };
+      document.getElementById('close-gallery-preview')?.addEventListener('click', closeGallery);
+      document.getElementById('gallery-preview-backdrop')?.addEventListener('click', closeGallery);
+
+      // =========================================================================
+      // WHY CHOOSE US (5 CONCISE CARDS)
+      // =========================================================================
+      const WHY_ITEMS = [
+        {
+          title: '100% Fresh Ingredients',
+          desc: 'Crisp produce, herbs, and fruits chosen for natural color and flavor.',
+          tag: 'Fresh',
+          splash: 'green'
+        },
+        {
+          title: 'High Protein Options',
+          desc: 'Balanced meals and bowls with quality protein to keep you satisfied.',
+          tag: 'Protein',
+          splash: 'orange'
+        },
+        {
+          title: 'Balanced Nutrition',
+          desc: 'Thoughtful combinations of slow carbs, healthy fats, and fiber.',
+          tag: 'Balanced',
+          splash: 'green'
+        },
+        {
+          title: 'No Artificial Ingredients',
+          desc: 'Made without artificial colors, flavors, or synthetic preservatives.',
+          tag: 'Clean',
+          splash: 'strawberry'
+        },
+        {
+          title: 'Made Fresh Daily',
+          desc: 'Blended, pressed, and prepared each day for crisp freshness.',
+          tag: 'Daily',
+          splash: 'smoothie'
+        }
+      ];
+
+      const whyGridEl = document.getElementById('why-choose-grid');
+      if (whyGridEl) {
+        whyGridEl.innerHTML = WHY_ITEMS.map(
+          (w) => `
+            <div class="food-hover-card rounded-2xl border border-creamBorder bg-white p-5" data-splash="${w.splash}">
+              <span class="inline-block rounded-full bg-limeSoft px-2.5 py-1 text-[10px] font-bold tracking-wider text-forest uppercase">${w.tag}</span>
+              <h3 class="mt-3 font-editorial text-2xl font-bold text-forest leading-snug">${w.title}</h3>
+              <p class="mt-2 text-xs leading-relaxed text-inkMuted">${w.desc}</p>
+            </div>
+          `
+        ).join('');
+        wireSplashElements();
+      }
+
+      // =========================================================================
+      // CUSTOMER REVIEWS SLIDER
+      // =========================================================================
+      const REVIEWS_LIST = [
+        {
+          author: 'Nadia Benjelloun',
+          role: 'Pilates Instructor',
+          quote: 'The bowls and smoothies feel light yet filling. Everything tastes genuinely fresh rather than heavy or overdone.'
+        },
+        {
+          author: 'David Miller',
+          role: 'Marathoner',
+          quote: 'Having clear calories and protein alongside clean ingredients makes post-run recovery meals effortless.'
+        },
+        {
+          author: 'Claire Moreau',
+          role: 'Editorial Designer',
+          quote: 'Calm aesthetic, fresh citrus juices, and custom bowls I can tailor to my exact cravings.'
+        }
+      ];
+
+      let revIdx = 0;
+      const reviewBoxEl = document.getElementById('review-box');
+
+      const renderReviewItem = (index) => {
+        revIdx = (index + REVIEWS_LIST.length) % REVIEWS_LIST.length;
+        const r = REVIEWS_LIST[revIdx];
+        if (!reviewBoxEl) return;
+        reviewBoxEl.innerHTML = `
+          <blockquote class="font-editorial text-2xl sm:text-3xl italic leading-relaxed text-forest">
+            “${r.quote}”
+          </blockquote>
+          <div class="mt-5 flex items-center justify-between border-t border-creamBorder pt-4 text-xs">
+            <div>
+              <p class="font-bold text-forest">${r.author}</p>
+              <p class="text-inkMuted">${r.role}</p>
+            </div>
+            <span class="font-semibold text-inkMuted">${revIdx + 1} / ${REVIEWS_LIST.length}</span>
+          </div>
+        `;
+      };
+
+      document.getElementById('prev-review-btn')?.addEventListener('click', () => renderReviewItem(revIdx - 1));
+      document.getElementById('next-review-btn')?.addEventListener('click', () => renderReviewItem(revIdx + 1));
+      renderReviewItem(0);
+    })();
+  </script>
+</body>
+</html>
